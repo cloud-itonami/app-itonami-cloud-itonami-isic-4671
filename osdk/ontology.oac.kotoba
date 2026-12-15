@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-4671
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.fuelwholesaleisic4671.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-4671")
+  (:iri-base "https://itonami.cloud/ns/fuel-wholesale-isic-4671#")
+
+  (class :fuel-wholesale-isic-4671/FuelOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:fuel-wholesale-isic-4671/DomainGovernedArtifact])
+    (:primary-key :fuel-wholesale-isic-4671/entityId)
+    (:required [:fuel-wholesale-isic-4671/entityId :fuel-wholesale-isic-4671/orderReference :fuel-wholesale-isic-4671/fuelType :fuel-wholesale-isic-4671/volumeLitres :fuel-wholesale-isic-4671/unitPricePerLitre :fuel-wholesale-isic-4671/requestedDeliveryDate :fuel-wholesale-isic-4671/isApproved])
+    (:invariant "No FuelOrder may be approved unless all linked RegulatoryVerification records show result 'pass' and the linked CounterpartyProfile has sanc")
+    (:meaning "Supervising authority that enforces counterparty diligence, sanctions screening, and excise compliance before any trade is approved."))
+
+  (class :fuel-wholesale-isic-4671/CounterpartyProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:fuel-wholesale-isic-4671/DomainGovernedArtifact])
+    (:primary-key :fuel-wholesale-isic-4671/entityId)
+    (:required [:fuel-wholesale-isic-4671/entityId :fuel-wholesale-isic-4671/legalEntityName :fuel-wholesale-isic-4671/jurisdictionCode :fuel-wholesale-isic-4671/creditScore :fuel-wholesale-isic-4671/sanctionsScreeningPassed :fuel-wholesale-isic-4671/exciseRegistrationNumber :fuel-wholesale-isic-4671/lastScreeningDate])
+    (:invariant "For every InvoiceSettlement, exciseDutyAmount must equal the sum of (volumeLitres * exciseRatePerLitre) for each applicable jurisdiction, an")
+    (:meaning "Computes jurisdiction-specific fuel excise duties applied to invoice settlements based on fuel type, volume, and applicable tax rates."))
+
+  (class :fuel-wholesale-isic-4671/DeliveryDispatch
+    (:extends [:kotoba/Resource])
+    (:implements [:fuel-wholesale-isic-4671/DomainGovernedArtifact])
+    (:primary-key :fuel-wholesale-isic-4671/entityId)
+    (:required [:fuel-wholesale-isic-4671/entityId :fuel-wholesale-isic-4671/dispatchReference :fuel-wholesale-isic-4671/originFacility :fuel-wholesale-isic-4671/destinationFacility :fuel-wholesale-isic-4671/transportMode :fuel-wholesale-isic-4671/scheduledDeparture :fuel-wholesale-isic-4671/actualArrival])
+    (:invariant "A CounterpartyProfile with sanctionsScreeningPassed false must have at least one linked RegulatoryVerification of type 'sanctions' with resu")
+    (:meaning "Evaluates counterparty profiles against international sanctions lists and jurisdiction-specific restricted-party registries."))
+
+  (class :fuel-wholesale-isic-4671/InvoiceSettlement
+    (:extends [:kotoba/Resource])
+    (:implements [:fuel-wholesale-isic-4671/DomainGovernedArtifact])
+    (:primary-key :fuel-wholesale-isic-4671/entityId)
+    (:required [:fuel-wholesale-isic-4671/entityId :fuel-wholesale-isic-4671/invoiceNumber :fuel-wholesale-isic-4671/grossAmount :fuel-wholesale-isic-4671/exciseDutyAmount :fuel-wholesale-isic-4671/netAmount :fuel-wholesale-isic-4671/paymentDueDate :fuel-wholesale-isic-4671/isPaid])
+    (:invariant "A DeliveryDispatch may only be created for a FuelOrder where isApproved is true, and actualArrival must be null until isCompleted transition")
+    (:meaning "Coordinates bulk fuel delivery logistics, matching approved orders to available transport capacity and scheduling dispatch windows."))
+
+  (class :fuel-wholesale-isic-4671/RegulatoryVerification
+    (:extends [:kotoba/Resource])
+    (:implements [:fuel-wholesale-isic-4671/DomainGovernedArtifact])
+    (:primary-key :fuel-wholesale-isic-4671/entityId)
+    (:required [:fuel-wholesale-isic-4671/entityId :fuel-wholesale-isic-4671/verificationType :fuel-wholesale-isic-4671/jurisdictionCode :fuel-wholesale-isic-4671/result :fuel-wholesale-isic-4671/findingsSummary :fuel-wholesale-isic-4671/verifiedAt :fuel-wholesale-isic-4671/isBlocking])
+    (:invariant "An InvoiceSettlement may only be created for a DeliveryDispatch where isCompleted is true, and paymentDueDate must be at least 30 days after")
+    (:meaning "Generates and reconciles invoice settlements for completed deliveries, applying excise duties, taxes, and payment terms."))
+
+  (class :fuel-wholesale-isic-4671/TradingGovernorPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:fuel-wholesale-isic-4671/DomainGovernedArtifact])
+    (:primary-key :fuel-wholesale-isic-4671/entityId)
+    (:required [:fuel-wholesale-isic-4671/entityId :fuel-wholesale-isic-4671/policyName :fuel-wholesale-isic-4671/minCreditScore :fuel-wholesale-isic-4671/maxExposurePerCounterparty :fuel-wholesale-isic-4671/requiresSanctionsScreening :fuel-wholesale-isic-4671/requiresExciseVerification :fuel-wholesale-isic-4671/effectiveFrom])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A governance policy record defining the rules and thresholds enforced by the Fuel Trading Governor for counterparty and trade approval."))
+
+  (relation :fuel-wholesale-isic-4671/orderToCounterparty
+    (:from :fuel-wholesale-isic-4671/FuelOrder)
+    (:to :fuel-wholesale-isic-4671/CounterpartyProfile)
+    (:foreign-key :fuel-wholesale-isic-4671/entityId))
+
+  (relation :fuel-wholesale-isic-4671/orderToDelivery
+    (:from :fuel-wholesale-isic-4671/FuelOrder)
+    (:to :fuel-wholesale-isic-4671/DeliveryDispatch)
+    (:foreign-key :fuel-wholesale-isic-4671/entityId))
+
+  (relation :fuel-wholesale-isic-4671/deliveryToInvoice
+    (:from :fuel-wholesale-isic-4671/DeliveryDispatch)
+    (:to :fuel-wholesale-isic-4671/InvoiceSettlement)
+    (:foreign-key :fuel-wholesale-isic-4671/entityId))
+
+  (relation :fuel-wholesale-isic-4671/counterpartyToVerification
+    (:from :fuel-wholesale-isic-4671/CounterpartyProfile)
+    (:to :fuel-wholesale-isic-4671/RegulatoryVerification)
+    (:foreign-key :fuel-wholesale-isic-4671/entityId))
+
+  (relation :fuel-wholesale-isic-4671/policyToGovernorCheck
+    (:from :fuel-wholesale-isic-4671/TradingGovernorPolicy)
+    (:to :fuel-wholesale-isic-4671/RegulatoryVerification)
+    (:foreign-key :fuel-wholesale-isic-4671/entityId))
+
+  (action :fuel-wholesale-isic-4671/approve-fuel-order
+    (:target :fuel-wholesale-isic-4671/FuelOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approves a fuel order after the trading governor validates counterparty credit, sanctions screening, and excise compliance against active governance policies."))
+
+  (action :fuel-wholesale-isic-4671/dispatch-bulk-delivery
+    (:target :fuel-wholesale-isic-4671/DeliveryDispatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates and schedules a bulk fuel delivery dispatch from an approved order, assigning origin and destination facilities and transport mode."))
+
+  (action :fuel-wholesale-isic-4671/settle-invoice
+    (:target :fuel-wholesale-isic-4671/InvoiceSettlement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issues and settles an invoice for a completed delivery, calculating excise duties and net amounts per jurisdiction."))
+
+  (action :fuel-wholesale-isic-4671/screen-counterparty
+    (:target :fuel-wholesale-isic-4671/CounterpartyProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs sanctions screening, credit assessment, and excise registration verification for a counterparty profile."))
+
+  (action :fuel-wholesale-isic-4671/update-governor-policy
+    (:target :fuel-wholesale-isic-4671/TradingGovernorPolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates trading governor policy thresholds including minimum credit score, maximum exposure, and mandatory verification requirements."))
+
+)

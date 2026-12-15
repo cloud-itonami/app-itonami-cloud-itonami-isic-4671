@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-467-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic4671",
+  "ontologySha256": "17c9615e0ea9cc8af5cb245078a2e99dda417a9bd3a1f2b16de8cd97065373ae",
+  "ontologyMetadataSha256": "4209d0ebf8cae58cc139ae50bdba929044437ccef66105d74452c1505e7a78a8",
+  "sdkTreeSha256": "60e7daf794642fa6155f1bb3ab0b7d05d9d3ec3387132ca336372cbe9ce84fb2",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "686796a9621c6f15c6d284e81fd690d76fc8d67af500acd8d2c67765a238d596"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "690f9cc59aa560b2a4cced8be4eead60fb7e58458c5b601e4d6a87d646b0021c"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "73ffe365f8ddd13921a773dab400ca6f50c4b6442c1641e684e6d5498345c709"
+    },
+    {
+      "path": "sdk/ontology/actions/approveFuelOrder.ts",
+      "sha256": "73aa7f0f0ba4cd636337711725a9a03affa51fdf13e1730ea8ce5bd397885f7c"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchBulkDelivery.ts",
+      "sha256": "dde41fdea217490706187bf2b62ca452a42766bd2961a65df9b389eae7ccb654"
+    },
+    {
+      "path": "sdk/ontology/actions/screenCounterparty.ts",
+      "sha256": "809e9e2850230060e7dc7a6a6f23ed680c9f9b1ddc41cc82e214aeee3488a3c5"
+    },
+    {
+      "path": "sdk/ontology/actions/settleInvoice.ts",
+      "sha256": "0f3645abbb7b3be508e674253cda174a3e2539b4a5103d701489a7fb36d27859"
+    },
+    {
+      "path": "sdk/ontology/actions/updateGovernorPolicy.ts",
+      "sha256": "b86ef0fe153104e25df628154f2d166b65d4c2348d8cd546afd369e3123dd2eb"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "a5bebd8cad9537a3f8157c4e4198218fa3e9201322b2b919d7babb0626b33772"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "cadf136a763d3ef62d41e15bfd1595a1df8847f62587a59193b78f2c88cf9429"
+    },
+    {
+      "path": "sdk/ontology/objects/CounterpartyProfile.ts",
+      "sha256": "1454a3934df97079d119e87c731dcc5a6392c9aa494a4fe1c937f33fc8539c20"
+    },
+    {
+      "path": "sdk/ontology/objects/DeliveryDispatch.ts",
+      "sha256": "15de83495d5b5ef3ca75a2d3e80f928de315ff18ea17811be493504ed7c49b12"
+    },
+    {
+      "path": "sdk/ontology/objects/FuelOrder.ts",
+      "sha256": "320834406d85f4192424270c44d4ee2981c4fed6a167a0890022134cafd6ea65"
+    },
+    {
+      "path": "sdk/ontology/objects/InvoiceSettlement.ts",
+      "sha256": "fb7f09345d2ac121d8af7f29d64ef04ef8cba272d3048fe7d9898b44d77fb6b7"
+    },
+    {
+      "path": "sdk/ontology/objects/RegulatoryVerification.ts",
+      "sha256": "7aaf06471d19ffe42ccf733432068facdc8745a76d241082e4b8cb0a75787b43"
+    },
+    {
+      "path": "sdk/ontology/objects/TradingGovernorPolicy.ts",
+      "sha256": "556a9a369c8837341fbc4268064b1c4f06d4480b78299cefe330f82d245dfbe5"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RegulatoryVerification } from './RegulatoryVerification.js';
+import type { Isic4671SchemeEntry } from './Isic4671SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,27 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace TradingGovernorPolicy {
+export namespace Isic4671Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'effectiveFrom'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'maxExposurePerCounterparty'
-    | 'minCreditScore'
-    | 'policyName'
-    | 'requiresExciseVerification'
-    | 'requiresSanctionsScreening'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly verification: RegulatoryVerification.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic4671SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -45,21 +52,9 @@ export namespace TradingGovernorPolicy {
     /**
      *   property status: active
      *
-     *   display name: 'EffectiveFrom'
-     */
-    readonly effectiveFrom: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -75,33 +70,39 @@ export namespace TradingGovernorPolicy {
     /**
      *   property status: active
      *
-     *   display name: 'MaxExposurePerCounterparty'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly maxExposurePerCounterparty: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MinCreditScore'
+     *   display name: 'ReceiptId'
      */
-    readonly minCreditScore: $PropType['integer'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'PolicyName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly policyName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequiresExciseVerification'
+     *   display name: 'RootCid'
      */
-    readonly requiresExciseVerification: $PropType['boolean'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequiresSanctionsScreening'
+     *   display name: 'SchemeEntryId'
      */
-    readonly requiresSanctionsScreening: $PropType['boolean'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace TradingGovernorPolicy {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<TradingGovernorPolicy, TradingGovernorPolicy.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4671Receipt, Isic4671Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TradingGovernorPolicy.Props = keyof TradingGovernorPolicy.Props,
-  > = $Osdk.Instance<TradingGovernorPolicy, OPTIONS, K>;
+    K extends keyof Isic4671Receipt.Props = keyof Isic4671Receipt.Props,
+  > = $Osdk.Instance<Isic4671Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TradingGovernorPolicy.Props = keyof TradingGovernorPolicy.Props,
+    K extends keyof Isic4671Receipt.Props = keyof Isic4671Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface TradingGovernorPolicy extends $ObjectTypeDefinition {
+export interface Isic4671Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'TradingGovernorPolicy';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic4671Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: TradingGovernorPolicy.ObjectSet;
-    props: TradingGovernorPolicy.Props;
-    linksType: TradingGovernorPolicy.Links;
-    strictProps: TradingGovernorPolicy.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'TradingGovernorPolicy';
-    description: 'A governance policy record defining the rules and thresholds enforced by the Fuel Trading Governor for counterparty and trade approval.';
-    displayName: 'Trading Governor Policy';
+    objectSet: Isic4671Receipt.ObjectSet;
+    props: Isic4671Receipt.Props;
+    linksType: Isic4671Receipt.Links;
+    strictProps: Isic4671Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic4671Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-4671.';
+    displayName: 'ISIC-4671 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +160,24 @@ export interface TradingGovernorPolicy extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      verification: $ObjectMetadata.Link<RegulatoryVerification, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic4671SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -174,21 +187,9 @@ export interface TradingGovernorPolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EffectiveFrom'
-       */
-      effectiveFrom: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +205,39 @@ export interface TradingGovernorPolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MaxExposurePerCounterparty'
+       *   display name: 'OntologyVerificationState'
        */
-      maxExposurePerCounterparty: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MinCreditScore'
+       *   display name: 'ReceiptId'
        */
-      minCreditScore: $PropertyDef<'integer', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyName'
+       *   display name: 'RepositoryAnchorId'
        */
-      policyName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiresExciseVerification'
+       *   display name: 'RootCid'
        */
-      requiresExciseVerification: $PropertyDef<'boolean', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiresSanctionsScreening'
+       *   display name: 'SchemeEntryId'
        */
-      requiresSanctionsScreening: $PropertyDef<'boolean', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface TradingGovernorPolicy extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.TradingGovernorPolicy';
+    rid: 'ri.Isic4671Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const TradingGovernorPolicy = {
+export const Isic4671Receipt = {
   type: 'object',
-  apiName: 'TradingGovernorPolicy',
+  apiName: 'Isic4671Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.TradingGovernorPolicy',
+    rid: 'ri.Isic4671Receipt',
   },
-} satisfies TradingGovernorPolicy & { internalDoNotUseMetadata: { rid: string } } as TradingGovernorPolicy;
+} satisfies Isic4671Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic4671Receipt;

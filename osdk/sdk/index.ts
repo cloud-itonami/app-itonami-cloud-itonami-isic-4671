@@ -1,22 +1,16 @@
-export {
-  approveFuelOrder,
-  dispatchBulkDelivery,
-  screenCounterparty,
-  settleInvoice,
-  updateGovernorPolicy,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  CounterpartyProfile,
-  DeliveryDispatch,
-  FuelOrder,
-  InvoiceSettlement,
-  RegulatoryVerification,
-  TradingGovernorPolicy,
+  RepositoryAnchor,
+  Isic4671ConceptNode,
+  Isic4671CrosswalkEdge,
+  Isic4671Receipt,
+  Isic4671SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
